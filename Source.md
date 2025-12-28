@@ -2,17 +2,29 @@
 
 Module: `source/`
 
-Data input connectors (Kafka/HTTP/DB polling… TBD).
+Data input connectors and `core` `StreamSource` implementations.
 
-## 1. Scope
-- 从外部系统拉取数据并转为流事件（占位）
+## Scope
+- 提供可直接接入 `runtime` 的 `StreamSource<T>`（有限流/测试数据）
+- 提供各类外部系统连接器（例如 Kafka/HTTP 等），可按需适配到 `StreamSource`
 
-## 2. Key Classes (placeholder)
-- `source.kafka.KafkaSource`（示例）
+## Key Classes
+- `io.github.cuihairu.redis.streaming.api.stream.StreamSource`（core API）
+- `io.github.cuihairu.redis.streaming.source.collection.CollectionSource`（有限集合）
+- `io.github.cuihairu.redis.streaming.source.generator.GeneratorSource`（生成器）
+- `io.github.cuihairu.redis.streaming.source.file.FileSource`（文件行读取）
+- `io.github.cuihairu.redis.streaming.source.kafka.KafkaSource`（Kafka consumer 工具类）
 
-## 3. Minimal Sample (placeholder)
+## Minimal Sample (runtime + StreamSource)
 ```java
-StreamSource<String> src = new KafkaSource("topic");
+import io.github.cuihairu.redis.streaming.runtime.StreamExecutionEnvironment;
+import io.github.cuihairu.redis.streaming.source.collection.CollectionSource;
+
+StreamExecutionEnvironment env = StreamExecutionEnvironment.getExecutionEnvironment();
+
+env.addSource(new CollectionSource<>(java.util.List.of("a", "b", "c")))
+        .map(String::toUpperCase)
+        .print("source> ");
 ```
 
 ## References

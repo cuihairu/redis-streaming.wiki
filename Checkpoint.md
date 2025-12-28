@@ -4,15 +4,26 @@ Module: `checkpoint/`
 
 Checkpointing and retention policies
 
-## 1. Scope
-- 检查点生成/协调、检查点存储、与 MQ 留存策略联动（占位）
+## Scope
+- 检查点生成/协调（`CheckpointCoordinator`）
+- 检查点存储（`CheckpointStorage`，当前提供 Redis 实现）
+- 与 MQ 留存/ACK 策略的联动见文档（Retention & ACK policy）
 
-## 2. Key Classes (placeholder)
+## Key Classes
 - `DefaultCheckpoint`, `redis.RedisCheckpointCoordinator`, `redis.RedisCheckpointStorage`, `storage.CheckpointStorage`
 
-## 3. Minimal Sample (placeholder)
+## Minimal Sample
 ```java
-// Configure checkpoint coordinator and storage backend (TBD)
+import io.github.cuihairu.redis.streaming.checkpoint.redis.RedisCheckpointCoordinator;
+import io.github.cuihairu.redis.streaming.checkpoint.redis.RedisCheckpointStorage;
+
+// RedissonClient redisson = ... (see wiki/State.md)
+RedisCheckpointStorage storage = new RedisCheckpointStorage(redisson);
+RedisCheckpointCoordinator coordinator = new RedisCheckpointCoordinator(storage, 2);
+
+long checkpointId = coordinator.triggerCheckpoint();
+coordinator.acknowledgeCheckpoint(checkpointId, "task-1");
+coordinator.acknowledgeCheckpoint(checkpointId, "task-2"); // will complete automatically
 ```
 
 ## References

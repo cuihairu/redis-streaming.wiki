@@ -4,17 +4,31 @@ Module: `config/`
 
 Configuration publishing and subscription.
 
-## 1. Scope
-- 配置发布/订阅、变更监听、与注册中心协作（占位）
+## Scope
+- 配置发布/订阅、变更监听（Redis Pub/Sub）
+- 配置历史与版本管理（详见实现）
 
-## 2. Key Concepts (placeholder)
-- ConfigService/ConfigCenter 接口（见 docs）
+## Key Classes
+- `ConfigService` / `ConfigCenter`
+- `impl.RedisConfigService` / `impl.RedisConfigCenter`
 
-## 3. Minimal Sample (placeholder)
+## Minimal Sample (RedisConfigService)
 ```java
-configService.publishConfig("business.rules", "production", json);
+import io.github.cuihairu.redis.streaming.config.impl.RedisConfigService;
+import org.redisson.Redisson;
+import org.redisson.config.Config;
+
+Config cfg = new Config();
+cfg.useSingleServer().setAddress("redis://127.0.0.1:6379");
+var redisson = Redisson.create(cfg);
+
+RedisConfigService configService = new RedisConfigService(redisson);
+configService.start();
+configService.addListener("business.rules", "production", (dataId, group, content, version) -> {
+    // handle changes
+});
+configService.publishConfig("business.rules", "production", "{\"v\":1}");
 ```
 
 ## References
-- docs/nacos-architecture.md
 - Spring-Boot-Starter.md

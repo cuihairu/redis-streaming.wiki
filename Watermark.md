@@ -4,15 +4,20 @@ Module: `watermark/`
 
 Event-time watermark mechanism.
 
-## 1. Scope
-- 乱序事件处理、Watermark 策略、与窗口触发（占位）
+## Scope
+- 乱序事件处理：通过 watermark 推进 event time
+- 与窗口触发/迟到数据处理等能力配合使用（端到端集成仍在演进中）
 
-## 2. Key Classes (placeholder)
+## Key Classes
 - `WatermarkStrategy`, `generators.BoundedOutOfOrdernessWatermarkGenerator`, `AscendingTimestampWatermarkGenerator`
 
-## 3. Minimal Sample (placeholder)
+## Minimal Sample
 ```java
-WatermarkStrategy s = WatermarkStrategy.boundedOutOfOrderness(Duration.ofSeconds(5));
+import io.github.cuihairu.redis.streaming.watermark.WatermarkStrategy;
+
+WatermarkStrategy<MyEvent> strategy =
+        WatermarkStrategy.<MyEvent>forBoundedOutOfOrderness(java.time.Duration.ofSeconds(5))
+                .withTimestampAssigner((evt, recordTs) -> evt.getEventTimeMillis());
 ```
 
 ## References

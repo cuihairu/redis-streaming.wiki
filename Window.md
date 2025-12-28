@@ -4,16 +4,19 @@ Module: `window/`
 
 Windowed stream operations.
 
-## 1. Scope
-- 翻滚/滑动/会话窗口，窗口分配与触发（占位）
+## Scope
+- 翻滚/滑动/会话窗口 assigner
+- Trigger（处理时间/事件时间/计数触发）
 
-## 2. Key Concepts (placeholder)
+## Key Concepts
 - `WindowAssigner`, `WindowFunction`, `AggregateFunction`, `ReduceFunction`
 
-## 3. Minimal Sample (placeholder)
+## Minimal Sample (assign windows)
 ```java
-ks.window(WindowAssigner.tumbling(Duration.ofSeconds(10)))
-  .aggregate(new MyAgg());
+import io.github.cuihairu.redis.streaming.window.assigners.TumblingWindow;
+
+var assigner = TumblingWindow.<String>of(java.time.Duration.ofSeconds(10));
+var windows = assigner.assignWindows("evt", System.currentTimeMillis());
 ```
 
 ## References

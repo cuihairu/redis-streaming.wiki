@@ -4,15 +4,29 @@ Module: `runtime/`
 
 Execution runtime for stream graphs, scheduling, and operator lifecycle.
 
-## 1. Scope
-- 任务图执行、算子生命周期、资源管理（占位）
+## Status
+- ✅ Minimal in-memory runtime (single-thread; for tests/examples)
+- 🚧 Watermark/timers/window/checkpoint barriers are not wired end-to-end yet
 
-## 2. Key Concepts (placeholder)
-- Operator/Task、Scheduler、Checkpoint barrier（与 `checkpoint/` 模块协作）
+## Scope
+- 提供 `core` 层 API 的最小可执行实现：`StreamExecutionEnvironment` + 基础算子链
+- 目标：后续演进为可调度/可扩展的执行引擎（Task/Operator 生命周期、资源管理等）
 
-## 3. Minimal Sample (placeholder)
+## Supported API (in-memory)
+- `StreamExecutionEnvironment#fromElements/fromCollection/addSource`
+- `DataStream#map/filter/flatMap/keyBy/addSink/print`
+- `KeyedStream#getState/process/reduce`（keyed state 为内存态）
+
+## Minimal Sample
 ```java
-// Submit a simple pipeline to runtime (TBD)
+import io.github.cuihairu.redis.streaming.runtime.StreamExecutionEnvironment;
+
+StreamExecutionEnvironment env = StreamExecutionEnvironment.getExecutionEnvironment();
+
+env.fromElements(1, 2, 3, 4)
+        .filter(v -> v % 2 == 0)
+        .map(v -> "even=" + v)
+        .print("runtime> ");
 ```
 
 ## References

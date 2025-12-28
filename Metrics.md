@@ -4,15 +4,26 @@ Module: `metrics/`
 
 Micrometer/Prometheus metrics integration.
 
-## 1. Scope
-- 计数器/计时器/聚合仪表；导出到 Prometheus（占位）
+## Scope
+- 指标采集抽象（`MetricCollector`）
+- Prometheus exporter（HTTP endpoint）与 Prometheus collector 实现
 
-## 2. Key Concepts (placeholder)
-- MetricRegistry/Collector/PrometheusExporter（见 `metrics/` 与 Starter 绑定）
+## Key Classes
+- `MetricCollector`
+- `prometheus.PrometheusMetricCollector`
+- `prometheus.PrometheusExporter`
 
-## 3. Minimal Sample (placeholder)
+## Minimal Sample (Prometheus)
 ```java
-// Expose /actuator/prometheus via Spring Boot; bind module collectors
+import io.github.cuihairu.redis.streaming.metrics.prometheus.PrometheusExporter;
+import io.github.cuihairu.redis.streaming.metrics.prometheus.PrometheusMetricCollector;
+
+PrometheusMetricCollector collector = new PrometheusMetricCollector("streaming");
+try (PrometheusExporter exporter = new PrometheusExporter(9090)) {
+    collector.incrementCounter("mq_messages_total");
+    collector.setGauge("active_consumers", 3);
+    // scrape: http://localhost:9090/metrics
+}
 ```
 
 ## References

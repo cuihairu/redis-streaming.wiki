@@ -14,12 +14,14 @@ Core abstractions and API for streams, state, windowing, and checkpoints.
 - `api.watermark`：`Watermark`, `WatermarkGenerator`
 - `core.utils`：`SystemUtils`, `InstanceIdGenerator`
 
-## 3. Minimal Sample (placeholder)
+## 3. Minimal Sample (with runtime)
 ```java
-DataStream<String> s = ...; // from Source
-KeyedStream<String, String> ks = s.keyBy(x -> x);
-WindowedStream<String, ?> ws = ks.window(WindowAssigner.tumbling(Duration.ofSeconds(5)));
-ws.aggregate(new AggregateFunction<>() { /* ... */ });
+import io.github.cuihairu.redis.streaming.runtime.StreamExecutionEnvironment;
+
+StreamExecutionEnvironment env = StreamExecutionEnvironment.getExecutionEnvironment();
+env.fromElements("a", "bb", "ccc")
+        .map(String::length)
+        .print("core> ");
 ```
 
 ## References
