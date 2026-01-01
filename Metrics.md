@@ -40,6 +40,22 @@ Common metric names:
 - `redis_streaming_mq_eligible_partitions` (gauge, tags: `consumer`, `topic`, `group`)
 - `redis_streaming_mq_leased_partitions` (gauge, tags: `consumer`, `topic`, `group`)
 
+## Runtime Metrics (Micrometer)
+
+When using `spring-boot-starter`, Redis runtime metrics are auto-installed via `RedisRuntimeMetrics.setCollector(...)`.
+
+Common metric names:
+- `redis_streaming_runtime_job_started_total` (counter, tag: `job`)
+- `redis_streaming_runtime_pipeline_started_total` (counter, tags: `job`, `topic`, `group`)
+- `redis_streaming_runtime_handle_success_total` / `redis_streaming_runtime_handle_error_total` (counter, tags: `job`, `topic`, `group`)
+- `redis_streaming_runtime_handle_latency_ms` (timer, tags: `job`, `topic`, `group`)
+- `redis_streaming_runtime_checkpoint_triggered_total` / `completed_total` / `failed_total` (counter, tag: `job`)
+- `redis_streaming_runtime_checkpoint_duration_ms` / `drain_duration_ms` / `store_duration_ms` / `sink_commit_duration_ms` (timer, tag: `job`)
+- `redis_streaming_runtime_keyed_state_*` (read/write/delete counters + read/write latency timers; tags: `job`, `topic`, `group`, `operator`, `state`, `partition`)
+- `redis_streaming_runtime_event_time_timer_queue_size` (gauge, tags: `job`, `topic`, `group`)
+- `redis_streaming_runtime_watermark_ms` (gauge, tags: `job`, `topic`, `group`)
+- `redis_streaming_runtime_window_fired_total` / `window_late_dropped_total` (counter, tags: `job`, `topic`, `group`, `operator`, `state`, `partition`)
+
 ## References
 - Spring-Boot-Starter.md
 - Spring-Boot-Starter-en.md

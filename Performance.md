@@ -11,6 +11,14 @@
 - 重试：指数退避 + 抖动，避免重试风暴；使用 ZSET + Lua 搬运（已默认）
 - 保留：`XTRIM MAXLEN ~ N` 控制内存；结合时间边界（MINID）清理
 
+## Runtime 调优要点（Redis runtime）
+- 并行度：`RedisRuntimeConfig.pipelineParallelism(n)`（单进程子任务）+ 多实例（同 consumer group）水平扩展
+- 背压：`MqOptions.maxInFlight(n)`（全局并发上限）+ `workerThreads`（执行线程数）
+- 线程资源：`timerThreads`（processing-time timers）/`checkpointThreads`（checkpoint 调度/执行）
+- 队列容量：`eventTimeTimerMaxSize`（event-time timer 队列上限，防止无界增长）
+- Window：`windowMaxFiresPerRecord`（每条消息最多 fire N 个窗口，避免单条消息拖垮延迟）
+- Watermark：`watermarkOutOfOrderness`（乱序容忍，影响窗口触发延迟与迟到判定）
+
 ## 压测建议
 - 使用接近真实的 payload；分别测 P、batchSize、并行度的影响
 - 关注指标：生产/消费速率、p99 处理延迟、DLQ 速率、Redis CPU/内存/网络
