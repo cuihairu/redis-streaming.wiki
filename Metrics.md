@@ -12,6 +12,7 @@ Micrometer/Prometheus metrics integration.
 - `MetricCollector`
 - `prometheus.PrometheusMetricCollector`
 - `prometheus.PrometheusExporter`
+- `starter.metrics.MqMicrometerCollector`（MQ 内部指标，Micrometer）
 
 ## Minimal Sample (Prometheus)
 ```java
@@ -25,6 +26,18 @@ try (PrometheusExporter exporter = new PrometheusExporter(9090)) {
     // scrape: http://localhost:9090/metrics
 }
 ```
+
+## MQ Metrics (Micrometer)
+
+When using `spring-boot-starter`, you can install a Micrometer collector for MQ via `MqMetrics.setCollector(...)`.
+
+Common metric names:
+- `redis_streaming_mq_inflight` (gauge, tag: `consumer`)
+- `redis_streaming_mq_max_inflight` (gauge, tag: `consumer`)
+- `redis_streaming_mq_backpressure_wait_total` (counter, tag: `consumer`)
+- `redis_streaming_mq_backpressure_wait_ms` (timer, tag: `consumer`)
+- `redis_streaming_mq_eligible_partitions` (gauge, tags: `consumer`, `topic`, `group`)
+- `redis_streaming_mq_leased_partitions` (gauge, tags: `consumer`, `topic`, `group`)
 
 ## References
 - Spring-Boot-Starter.md
