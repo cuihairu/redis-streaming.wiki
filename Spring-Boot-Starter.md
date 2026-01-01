@@ -448,6 +448,8 @@ redis-streaming:
     pending-scan-interval-sec: 30
     claim-idle-ms: 300000
     claim-batch-size: 100
+    max-in-flight: 1024
+    max-leased-partitions-per-consumer: 16
     retry-max-attempts: 5
     retry-base-backoff-ms: 1000
     retry-max-backoff-ms: 60000
