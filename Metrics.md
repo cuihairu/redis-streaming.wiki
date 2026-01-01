@@ -34,6 +34,7 @@ When using `spring-boot-starter`, you can install a Micrometer collector for MQ 
 Common metric names:
 - `redis_streaming_mq_inflight` (gauge, tag: `consumer`)
 - `redis_streaming_mq_max_inflight` (gauge, tag: `consumer`)
+- `redis_streaming_mq_max_leased_partitions` (gauge, tag: `consumer`)
 - `redis_streaming_mq_backpressure_wait_total` (counter, tag: `consumer`)
 - `redis_streaming_mq_backpressure_wait_ms` (timer, tag: `consumer`)
 - `redis_streaming_mq_eligible_partitions` (gauge, tags: `consumer`, `topic`, `group`)
